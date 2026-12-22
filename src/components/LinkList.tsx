@@ -45,20 +45,26 @@ const LinkList: React.FC<Props> = ({ links, onUpdate }) => {
           {links.map((link) => {
             const fullShortUrl = `${window.location.origin}/${link.slug}`;
             return (
-              <tr key={link.slug}>
-                <td>
+              <tr key={link.slug} className={styles.row}>
+                <td data-label="Slug">
                   <strong>{link.slug}</strong>
                 </td>
-                <td className={styles.url}>{link.url}</td>
-                <td>{new Date(link.createDate).toLocaleDateString()}</td>
-                <td>{new Date(link.updateDate).toLocaleDateString()}</td>
-                <td>{link.clicks}</td>
-                <td>
+                <td className={styles.url} data-label="URL">
+                  {link.url}
+                </td>
+                <td data-label="Created">
+                  {new Date(link.createDate).toLocaleDateString()}
+                </td>
+                <td data-label="Updated">
+                  {new Date(link.updateDate).toLocaleDateString()}
+                </td>
+                <td data-label="Clicks">{link.clicks}</td>
+                <td data-label="Last Click">
                   {link.lastClick
                     ? new Date(link.lastClick).toLocaleString()
                     : "—"}
                 </td>
-                <td className={styles.actions}>
+                <td className={styles.actions} data-label="Actions">
                   <button
                     onClick={() => handleCopy(fullShortUrl)}
                     className={styles.copy}

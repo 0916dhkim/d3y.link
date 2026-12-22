@@ -54,3 +54,74 @@
 .delete:hover {
   background-color: #f8d7da;
 }
+
+@media (max-width: 768px) {
+  .tableWrapper {
+    overflow-x: visible;
+  }
+
+  .table,
+  .table tbody {
+    display: block;
+  }
+
+  .table thead {
+    display: none;
+  }
+
+  .row {
+    display: block;
+    background: #fff;
+    border: 1px solid #eee;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    padding: 12px 16px;
+  }
+
+  .row td {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 6px 0;
+    border-bottom: none;
+    text-align: left;
+  }
+
+  .row td::before {
+    content: attr(data-label);
+    flex-shrink: 0;
+    font-weight: 600;
+    color: #333;
+    font-size: 12px;
+  }
+
+  .row td:not(.url, .actions) {
+    text-align: right;
+  }
+
+  .url {
+    color: #333;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+    text-align: right;
+  }
+
+  .actions {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 8px;
+    padding-top: 10px;
+    border-top: 1px solid #eee;
+    margin-top: 6px;
+  }
+
+  .row td.actions::before {
+    content: none;
+  }
+
+  .actions button {
+    margin-right: 0;
+    padding: 8px 12px;
+  }
+}

@@ -3,11 +3,6 @@ import { gotoLink } from "../api/links";
 import type { ShortLink } from "../types";
 import styles from "./PublicLinkList.module.css";
 
-const shortUrlOf = (slug: string) =>
-  typeof window !== "undefined"
-    ? `${window.location.origin}/${slug}`
-    : `/${slug}`;
-
 const formatDate = (iso: string) =>
   new Date(iso).toLocaleDateString(undefined, {
     year: "numeric",
@@ -39,9 +34,7 @@ const PublicLinkList: React.FC<Props> = ({ links }) => {
         <tbody>
           {links.map((link) => (
             <tr key={link.slug} className={styles.row}>
-              <td className={`${styles.cell} ${styles.slug}`}>
-                {shortUrlOf(link.slug)}
-              </td>
+              <td className={`${styles.cell} ${styles.slug}`}>/{link.slug}</td>
               <td className={`${styles.cell} ${styles.url}`}>
                 <a href={link.url} target="_blank" rel="noreferrer">
                   {link.url}
@@ -53,7 +46,7 @@ const PublicLinkList: React.FC<Props> = ({ links }) => {
               <td className={`${styles.cell} ${styles.clicks} ${styles.right}`}>
                 {link.clicks}
               </td>
-              <td className={`${styles.cell} ${styles.right}`}>
+              <td className={`${styles.cell} ${styles.visit}`}>
                 <button
                   className={styles.button}
                   onClick={() => gotoLink(link.slug)}
