@@ -8,7 +8,7 @@ env:
   # API key for Cursor CLI — add as a repository secret in Settings > Secrets
   CURSOR_API_KEY: ${{ secrets.CURSOR_API_KEY }}
   # Model to use for review — see https://cursor.com/docs/models for options
-  MODEL: claude-4.6-opus
+  MODEL: claude-4.6-opus-max
   # GitHub token for posting PR comments — automatically provided by Actions
   GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
