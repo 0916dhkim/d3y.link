@@ -14,6 +14,7 @@ const Dashboard: React.FC = () => {
   const [showCreate, setShowCreate] = useState(false);
   const [remainingTime, setRemainingTime] = useState<number>(0);
   const [sessionCreated, setSessionCreated] = useState<number | null>(null);
+  const [sidebarOpen, setSidebarOpen] = useState(false);
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -78,7 +79,25 @@ const Dashboard: React.FC = () => {
 
   return (
     <div className={styles.container}>
-      <aside className={styles.sidebar}>
+      <header className={styles.mobileTopBar}>
+        <button
+          className={styles.hamburger}
+          onClick={() => setSidebarOpen(true)}
+          aria-label="Open menu"
+        >
+          ☰
+        </button>
+        <span className={styles.mobileLogo}>d3y.link</span>
+      </header>
+
+      <aside className={`${styles.sidebar} ${sidebarOpen ? styles.open : ""}`}>
+        <button
+          className={styles.closeButton}
+          onClick={() => setSidebarOpen(false)}
+          aria-label="Close menu"
+        >
+          ×
+        </button>
         <h1 className={styles.logo}>
           <img src={logo} alt="logo" className={styles.logoImage} />
           d3y.link
@@ -99,6 +118,15 @@ const Dashboard: React.FC = () => {
           </button>
         </div>
       </aside>
+
+      {sidebarOpen && (
+        <div
+          className={styles.backdrop}
+          onClick={() => setSidebarOpen(false)}
+          aria-hidden="true"
+        />
+      )}
+
       <main className={styles.main}>
         <div className={styles.topBar}>
           <button

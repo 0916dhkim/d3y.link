@@ -2,7 +2,10 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 100vh;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 24px 16px;
+  box-sizing: border-box;
   background-color: #f8f8f8;
 }
 
@@ -15,6 +18,7 @@
   max-width: 400px;
   text-align: center;
   font-family: "Helvetica Neue", sans-serif;
+  box-sizing: border-box;
 }
 
 .title {
@@ -35,7 +39,7 @@
   margin-bottom: 16px;
   border: 1px solid #ddd;
   border-radius: 8px;
-  font-size: 14px;
+  font-size: 16px;
   box-sizing: border-box;
 }
 
@@ -80,4 +84,14 @@
 
 .toggleButton:hover {
   color: #000;
+}
+
+@media (max-width: 480px) {
+  .card {
+    padding: 28px 22px;
+  }
+
+  .title {
+    font-size: 21px;
+  }
 }
